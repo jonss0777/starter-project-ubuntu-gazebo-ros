@@ -1,0 +1,14 @@
+services:
+  ubuntu-desktop:
+    build: .
+    container_name: ubuntu-browser-ui
+    shm_size: "2g"
+    ports:
+      - "6901:6901"
+    environment:
+      - VNC_PW=password123
+      - LIBGL_ALWAYS_SOFTWARE=1
+    volumes:
+      - ./shared_files:/home/kasm-user/Shared
+      - ./ros2_ws:/home/kasm-user/ros2_ws
+    restart: unless-stopped
